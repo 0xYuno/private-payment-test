@@ -1,0 +1,7 @@
+nodes.local.start()
+bootstrap.synchronizer_local()
+participants.all.foreach(_.synchronizers.connect_local(sequencer1, alias = "da"))
+participants.all.foreach(_.dars.upload(".daml/dist/private-payment-1.0.0.dar"))
+val ids = participants.all.map(p => "\"" + p.name + "\": \"" + p.parties.enable(p.name).toProtoPrimitive + "\"")
+import java.nio.file._
+Files.write(Paths.get("parties.json"), ids.mkString("{", ",", "}").getBytes)
