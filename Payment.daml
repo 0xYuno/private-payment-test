@@ -1,0 +1,17 @@
+module Payment where
+
+template Payment
+  with
+    payer : Party
+    payee : Party
+    amount : Decimal
+    note : Text
+    auditors : [Party]
+  where
+    signatory payer
+    observer payee, auditors
+
+    choice GrantAudit : ContractId Payment
+      with auditor : Party
+      controller payer
+      do create this with auditors = auditor :: auditors
