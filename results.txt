@@ -1,0 +1,5 @@
+== Besu QBFT: Alice pays Bob, read from each node ==
+  alice    node: sender ok=True, recipient ok=True, value=425, note visible=True
+  bob      node: sender ok=True, recipient ok=True, value=425, note visible=True
+  outsider node: sender ok=True, recipient ok=True, value=425, note visible=True
+  auditor  node: sender ok=True, recipient ok=True, value=425, note visible=True
