@@ -1,5 +1,30 @@
-== Besu QBFT: Alice pays Bob, read from each node ==
-  alice    node: sender ok=True, recipient ok=True, value=425, note visible=True
-  bob      node: sender ok=True, recipient ok=True, value=425, note visible=True
-  outsider node: sender ok=True, recipient ok=True, value=425, note visible=True
-  auditor  node: sender ok=True, recipient ok=True, value=425, note visible=True
+
+== Before payment ==
+  alice data asked from alice node: active contracts=0, history entries=0, note visible=False, amount visible=False
+  bob data asked from bob node: active contracts=0, history entries=0, note visible=False, amount visible=False
+  outsider data asked from outsider node: active contracts=0, history entries=0, note visible=False, amount visible=False
+  auditor data asked from auditor node: active contracts=0, history entries=0, note visible=False, amount visible=False
+
+== After Alice records a payment to Bob ==
+  alice data asked from alice node: active contracts=1, history entries=1, note visible=True, amount visible=True
+  bob data asked from bob node: active contracts=1, history entries=1, note visible=True, amount visible=True
+  outsider data asked from outsider node: active contracts=0, history entries=0, note visible=False, amount visible=False
+  auditor data asked from auditor node: active contracts=0, history entries=0, note visible=False, amount visible=False
+
+== Asking the outsider's node for Alice's data ==
+  alice data asked from outsider node: active contracts=0, history entries=0, note visible=False, amount visible=False
+
+== After Alice adds the auditor as observer ==
+  alice data asked from alice node: active contracts=1, history entries=2, note visible=True, amount visible=True
+  bob data asked from bob node: active contracts=1, history entries=2, note visible=True, amount visible=True
+  outsider data asked from outsider node: active contracts=0, history entries=0, note visible=False, amount visible=False
+  auditor data asked from auditor node: active contracts=1, history entries=1, note visible=True, amount visible=True
+  auditor history includes the original contract ID: False
+
+== Database search for the note (dump of each node's Postgres database) ==
+  alice       size=  6088928 bytes, note found=True
+  bob         size=  6076618 bytes, note found=True
+  outsider    size=  6079633 bytes, note found=False
+  auditor     size=  6080469 bytes, note found=True
+  sequencer1  size=   656824 bytes, note found=False
+  mediator1   size=   324538 bytes, note found=False
